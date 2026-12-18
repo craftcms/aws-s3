@@ -16,7 +16,7 @@
 
 ## 2.2.5 - 2026-02-17
 
-- Fixed a [low-severity](https://github.com/craftcms/cms/security/policy#severity--remediation) information disclosure vulnerability. ([GHSA-hwj7-4vgc-j3v9](https://github.com/craftcms/aws-s3/security/advisories/GHSA-hwj7-4vgc-j3v9))
+- Fixed a [low-severity](https://github.com/craftcms/cms/security/policy#severity--remediation) information disclosure vulnerability. (GHSA-hwj7-4vgc-j3v9)
 
 ## 2.2.4 - 2026-01-14
 

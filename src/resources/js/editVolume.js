@@ -90,13 +90,13 @@ $(document).ready(function () {
 
   const s3ChangeExpiryValue = function () {
     const parent = $(this).parents('.field');
-    const amount = parent.find('.s3-expires-amount').val();
+    const amount = parent.find('.s3-expires-amount').val().trim();
     const period = parent.find('.s3-expires-period select').val();
 
     const combinedValue =
-      amount.trim() === '' || parseInt(amount, 10) === 0 || period.length === 0
-        ? ''
-        : amount.trim() + ' ' + period;
+      /^\d+$/.test(amount) && parseInt(amount, 10) > 0 && period.length > 0
+        ? amount + ' ' + period
+        : '';
 
     parent.find('[type=hidden]').val(combinedValue);
   };
@@ -105,6 +105,12 @@ $(document).ready(function () {
     .keyup(s3ChangeExpiryValue)
     .change(s3ChangeExpiryValue);
   $('.s3-expires-period select').change(s3ChangeExpiryValue);
+  // Clear durations saved without a valid amount, such as " seconds"
+  $('.expires-combined').each(function () {
+    if (!/^\d+ /.test($(this).val())) {
+      $(this).val('');
+    }
+  });
 
   const maybeUpdateUrl = function () {
     if (

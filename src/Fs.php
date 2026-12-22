@@ -26,6 +26,7 @@ use craft\helpers\Assets;
 use craft\helpers\DateTimeHelper;
 use craft\helpers\StringHelper;
 use DateTime;
+use Exception;
 use InvalidArgumentException;
 use League\Flysystem\AwsS3V3\AwsS3V3Adapter;
 use League\Flysystem\AwsS3V3\PortableVisibilityConverter;
@@ -329,7 +330,14 @@ class Fs extends FlysystemFs
      */
     protected function addFileMetadataToConfig(array $config): array
     {
-        if (!empty($this->expires) && DateTimeHelper::isValidIntervalString($this->expires)) {
+        try {
+            $validExpires = !empty($this->expires) && DateTimeHelper::isValidIntervalString($this->expires);
+        } catch (Exception) {
+            // PHP 8.3+ throws DateMalformedIntervalStringException for values like " seconds"
+            $validExpires = false;
+        }
+
+        if ($validExpires) {
             $expires = new DateTime();
             $now = new DateTime();
             $expires->modify('+' . $this->expires);

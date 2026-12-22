@@ -330,19 +330,18 @@ class Fs extends FlysystemFs
      */
     protected function addFileMetadataToConfig(array $config): array
     {
-        try {
-            $validExpires = !empty($this->expires) && DateTimeHelper::isValidIntervalString($this->expires);
-        } catch (Exception) {
-            // PHP 8.3+ throws DateMalformedIntervalStringException for values like " seconds"
-            $validExpires = false;
-        }
-
-        if ($validExpires) {
-            $expires = new DateTime();
-            $now = new DateTime();
-            $expires->modify('+' . $this->expires);
-            $diff = (int)$expires->format('U') - (int)$now->format('U');
-            $config['CacheControl'] = 'max-age=' . $diff;
+        if (!empty($this->expires)) {
+            try {
+                if (DateTimeHelper::isValidIntervalString($this->expires)) {
+                    $expires = new DateTime();
+                    $now = new DateTime();
+                    $expires->modify('+' . $this->expires);
+                    $diff = (int)$expires->format('U') - (int)$now->format('U');
+                    $config['CacheControl'] = 'max-age=' . $diff;
+                }
+            } catch (Exception) {
+                // PHP 8.3+ throws for malformed values like " seconds"
+            }
         }
 
         return parent::addFileMetadataToConfig($config);

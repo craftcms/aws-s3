@@ -105,12 +105,6 @@ $(document).ready(function () {
     .keyup(s3ChangeExpiryValue)
     .change(s3ChangeExpiryValue);
   $('.s3-expires-period select').change(s3ChangeExpiryValue);
-  // Clear durations saved without a valid amount, such as " seconds"
-  $('.expires-combined').each(function () {
-    if (!/^\d+ /.test($(this).val())) {
-      $(this).val('');
-    }
-  });
 
   const maybeUpdateUrl = function () {
     if (

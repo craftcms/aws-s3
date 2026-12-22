@@ -37,6 +37,9 @@
     "craftcms/phpstan": "dev-main",
     "craftcms/rector": "dev-main"
   },
+  "conflict": {
+    "mtdowling/jmespath.php": "<2.9.4"
+  },
   "autoload": {
     "psr-4": {
       "craft\\awss3\\": "src/"

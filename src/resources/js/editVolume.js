@@ -101,9 +101,7 @@ $(document).ready(function () {
     parent.find('[type=hidden]').val(combinedValue);
   };
 
-  $('.s3-expires-amount')
-    .keyup(s3ChangeExpiryValue)
-    .change(s3ChangeExpiryValue);
+  $('.s3-expires-amount').on('input', s3ChangeExpiryValue);
   $('.s3-expires-period select').change(s3ChangeExpiryValue);
 
   const maybeUpdateUrl = function () {

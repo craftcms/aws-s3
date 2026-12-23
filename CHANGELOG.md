@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- The AWS S3 plugin now requires PHP 8.2.0 or later.
+- The AWS S3 plugin now requires PHP 8.2.0 or later. ([#208](https://github.com/craftcms/aws-s3/pull/208))
 - Added a Composer conflict for mtdowling/jmespath.php versions affected by CVE-2026-54133 and PKSA-wwx1-dfzk-vwf1. ([#208](https://github.com/craftcms/aws-s3/pull/208))
 - Fixed an error that occurred when uploading assets if a filesystem’s Cache Duration setting was invalid. ([#177](https://github.com/craftcms/aws-s3/issues/177), [#205](https://github.com/craftcms/aws-s3/pull/205))
 - Fixed an error that occurred when saving a filesystem if any of its settings were set to an empty or undefined environment variable. ([#207](https://github.com/craftcms/aws-s3/issues/207), [#209](https://github.com/craftcms/aws-s3/pull/209))

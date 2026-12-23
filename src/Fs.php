@@ -76,19 +76,19 @@ class Fs extends FlysystemFs
     // =========================================================================
 
     /**
-     * @var string Subfolder to use
+     * @var string|null Subfolder to use
      */
-    public string $subfolder = '';
+    public ?string $subfolder = '';
 
     /**
-     * @var string AWS key ID
+     * @var string|null AWS key ID
      */
-    public string $keyId = '';
+    public ?string $keyId = '';
 
     /**
-     * @var string AWS key secret
+     * @var string|null AWS key secret
      */
-    public string $secret = '';
+    public ?string $secret = '';
 
     /**
      * @var string Bucket selection mode ('choose' or 'manual')
@@ -96,14 +96,14 @@ class Fs extends FlysystemFs
     public string $bucketSelectionMode = 'choose';
 
     /**
-     * @var string Bucket to use
+     * @var string|null Bucket to use
      */
-    public string $bucket = '';
+    public ?string $bucket = '';
 
     /**
-     * @var string Region to use
+     * @var string|null Region to use
      */
-    public string $region = '';
+    public ?string $region = '';
 
     /**
      * @var string Cache expiration period.
@@ -122,14 +122,14 @@ class Fs extends FlysystemFs
     public string $storageClass = '';
 
     /**
-     * @var string CloudFront Distribution ID
+     * @var string|null CloudFront Distribution ID
      */
-    public string $cfDistributionId = '';
+    public ?string $cfDistributionId = '';
 
     /**
-     * @var string CloudFront Distribution Prefix
+     * @var string|null CloudFront Distribution Prefix
      */
-    public string $cfPrefix = '';
+    public ?string $cfPrefix = '';
 
     /**
      * @var bool Whether facial detection should be attempted to set the focal point automatically
@@ -352,7 +352,7 @@ class Fs extends FlysystemFs
      */
     public function invalidateCdnPath(string $path): bool
     {
-        if (!empty($this->cfDistributionId)) {
+        if (App::parseEnv($this->cfDistributionId)) {
             if (empty($this->pathsToInvalidate)) {
                 Craft::$app->on(Application::EVENT_AFTER_REQUEST, [$this, 'purgeQueuedPaths']);
             }

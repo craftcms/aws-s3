@@ -1,6 +1,6 @@
 # Release Notes for Amazon S3 for Craft CMS
 
-## Unreleased
+## 2.4.0 - 2026-12-22
 
 - The AWS S3 plugin now requires PHP 8.2.0 or later. ([#208](https://github.com/craftcms/aws-s3/pull/208))
 - Added a Composer conflict for mtdowling/jmespath.php versions affected by CVE-2026-54133 and PKSA-wwx1-dfzk-vwf1. ([#208](https://github.com/craftcms/aws-s3/pull/208))

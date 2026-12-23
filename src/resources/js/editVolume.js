@@ -90,20 +90,18 @@ $(document).ready(function () {
 
   const s3ChangeExpiryValue = function () {
     const parent = $(this).parents('.field');
-    const amount = parent.find('.s3-expires-amount').val();
+    const amount = parent.find('.s3-expires-amount').val().trim();
     const period = parent.find('.s3-expires-period select').val();
 
     const combinedValue =
-      parseInt(amount, 10) === 0 || period.length === 0
-        ? ''
-        : amount + ' ' + period;
+      /^\d+$/.test(amount) && parseInt(amount, 10) > 0 && period.length > 0
+        ? amount + ' ' + period
+        : '';
 
     parent.find('[type=hidden]').val(combinedValue);
   };
 
-  $('.s3-expires-amount')
-    .keyup(s3ChangeExpiryValue)
-    .change(s3ChangeExpiryValue);
+  $('.s3-expires-amount').on('input', s3ChangeExpiryValue);
   $('.s3-expires-period select').change(s3ChangeExpiryValue);
 
   const maybeUpdateUrl = function () {

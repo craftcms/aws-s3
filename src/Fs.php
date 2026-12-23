@@ -26,6 +26,7 @@ use craft\helpers\Assets;
 use craft\helpers\DateTimeHelper;
 use craft\helpers\StringHelper;
 use DateTime;
+use Exception;
 use InvalidArgumentException;
 use League\Flysystem\AwsS3V3\AwsS3V3Adapter;
 use League\Flysystem\AwsS3V3\PortableVisibilityConverter;
@@ -329,12 +330,18 @@ class Fs extends FlysystemFs
      */
     protected function addFileMetadataToConfig(array $config): array
     {
-        if (!empty($this->expires) && DateTimeHelper::isValidIntervalString($this->expires)) {
-            $expires = new DateTime();
-            $now = new DateTime();
-            $expires->modify('+' . $this->expires);
-            $diff = (int)$expires->format('U') - (int)$now->format('U');
-            $config['CacheControl'] = 'max-age=' . $diff;
+        if (!empty($this->expires)) {
+            try {
+                if (DateTimeHelper::isValidIntervalString($this->expires)) {
+                    $expires = new DateTime();
+                    $now = new DateTime();
+                    $expires->modify('+' . $this->expires);
+                    $diff = (int)$expires->format('U') - (int)$now->format('U');
+                    $config['CacheControl'] = 'max-age=' . $diff;
+                }
+            } catch (Exception) {
+                // PHP 8.3+ throws for malformed values like " seconds"
+            }
         }
 
         return parent::addFileMetadataToConfig($config);

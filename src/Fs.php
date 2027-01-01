@@ -377,7 +377,7 @@ class Fs extends FlysystemFs
             $items = [];
 
             foreach ($this->pathsToInvalidate as $path => $bool) {
-                $items[] = '/' . $this->_cfPrefix() . ltrim($path, '/');
+                $items[] = '/' . $this->_cfPrefix() . $this->_encodeInvalidationPath(ltrim($path, '/'));
             }
 
             try {
@@ -545,6 +545,25 @@ class Fs extends FlysystemFs
         }
 
         return '';
+    }
+
+    /**
+     * URL-encodes the characters that CloudFront requires to be encoded in invalidation paths.
+     *
+     * Only non-ASCII characters and the ones RFC 1738 defines as unsafe should be encoded. If anything else is,
+     * CloudFront won’t invalidate the file. (`~` is unsafe too, but CloudFront doesn’t support it either way.)
+     *
+     * @see https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/invalidation-specifying-objects.html
+     * @param string $path
+     * @return string
+     */
+    private function _encodeInvalidationPath(string $path): string
+    {
+        return preg_replace_callback(
+            '/[^\x21-\x7E]|["#%<>\[\\\\\]^`{|}]/',
+            static fn(array $match) => rawurlencode($match[0]),
+            $path,
+        );
     }
 
     /**
